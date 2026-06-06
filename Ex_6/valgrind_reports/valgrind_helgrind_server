@@ -1,0 +1,91 @@
+==29356== Helgrind, a thread error detector
+==29356== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==29356== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==29356== Command: ./Server
+==29356== Parent PID: 5700
+==29356== 
+==29356== ---Thread-Announcement------------------------------------------
+==29356== 
+==29356== Thread #1 is the program's root thread
+==29356== 
+==29356== ----------------------------------------------------------------
+==29356== 
+==29356== Thread #1: pthread_cond_{signal,broadcast}: dubious: associated lock is not held by any thread
+==29356==    at 0x4851C1D: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==29356==    by 0x125A4F: main (Server.cpp:226)
+==29356== 
+==29356== ---Thread-Announcement------------------------------------------
+==29356== 
+==29356== Thread #2 was created
+==29356==    at 0x4C54A23: clone (clone.S:76)
+==29356==    by 0x4C54BA2: __clone_internal_fallback (clone-internal.c:64)
+==29356==    by 0x4C54BA2: __clone_internal (clone-internal.c:109)
+==29356==    by 0x4BC754F: create_thread (pthread_create.c:297)
+==29356==    by 0x4BC81A4: pthread_create@@GLIBC_2.34 (pthread_create.c:836)
+==29356==    by 0x4854975: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==29356==    by 0x496BEB0: std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==29356==    by 0x129D54: std::thread::thread<void (&)(Graph*&), std::reference_wrapper<Graph*>, void>(void (&)(Graph*&), std::reference_wrapper<Graph*>&&) (std_thread.h:164)
+==29356==    by 0x1283D6: construct<std::thread, void (&)(Graph*&), std::reference_wrapper<Graph*> > (new_allocator.h:191)
+==29356==    by 0x1283D6: construct<std::thread, void (&)(Graph*&), std::reference_wrapper<Graph*> > (alloc_traits.h:538)
+==29356==    by 0x1283D6: void std::vector<std::thread, std::allocator<std::thread> >::_M_realloc_insert<void (&)(Graph*&), std::reference_wrapper<Graph*> >(__gnu_cxx::__normal_iterator<std::thread*, std::vector<std::thread, std::allocator<std::thread> > >, void (&)(Graph*&), std::reference_wrapper<Graph*>&&) (vector.tcc:468)
+==29356==    by 0x1273E1: std::thread& std::vector<std::thread, std::allocator<std::thread> >::emplace_back<void (&)(Graph*&), std::reference_wrapper<Graph*> >(void (&)(Graph*&), std::reference_wrapper<Graph*>&&) (vector.tcc:123)
+==29356==    by 0x1259E0: main (Server.cpp:216)
+==29356== 
+==29356== ----------------------------------------------------------------
+==29356== 
+==29356==  Lock at 0x13C280 was first observed
+==29356==    at 0x48512DC: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==29356==    by 0x125C8E: __gthread_mutex_lock(pthread_mutex_t*) (gthr-default.h:749)
+==29356==    by 0x1262E9: std::mutex::lock() (std_mutex.h:113)
+==29356==    by 0x127FAC: std::unique_lock<std::mutex>::lock() (unique_lock.h:141)
+==29356==    by 0x12703A: std::unique_lock<std::mutex>::unique_lock(std::mutex&) (unique_lock.h:71)
+==29356==    by 0x1256B1: follower_thread(Graph*&) (Server.cpp:175)
+==29356==    by 0x12BCB0: void std::__invoke_impl<void, void (*)(Graph*&), std::reference_wrapper<Graph*> >(std::__invoke_other, void (*&&)(Graph*&), std::reference_wrapper<Graph*>&&) (invoke.h:61)
+==29356==    by 0x12BC02: std::__invoke_result<void (*)(Graph*&), std::reference_wrapper<Graph*> >::type std::__invoke<void (*)(Graph*&), std::reference_wrapper<Graph*> >(void (*&&)(Graph*&), std::reference_wrapper<Graph*>&&) (invoke.h:96)
+==29356==    by 0x12BB46: void std::thread::_Invoker<std::tuple<void (*)(Graph*&), std::reference_wrapper<Graph*> > >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) (std_thread.h:292)
+==29356==    by 0x12BAF5: std::thread::_Invoker<std::tuple<void (*)(Graph*&), std::reference_wrapper<Graph*> > >::operator()() (std_thread.h:299)
+==29356==    by 0x12BACF: std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(Graph*&), std::reference_wrapper<Graph*> > > >::_M_run() (std_thread.h:244)
+==29356==    by 0x496BDB3: ??? (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==29356==  Address 0x13c280 is 0 bytes inside data symbol "mtx"
+==29356== 
+==29356== Possible data race during read of size 8 at 0x13C310 by thread #1
+==29356== Locks held: none
+==29356==    at 0x129BB0: std::_Deque_iterator<int, int&, int*>::_Deque_iterator(std::_Deque_iterator<int, int&, int*> const&) (stl_deque.h:169)
+==29356==    by 0x128FD0: std::deque<int, std::allocator<int> >::begin() (stl_deque.h:1152)
+==29356==    by 0x127EDC: std::deque<int, std::allocator<int> >::~deque() (stl_deque.h:1028)
+==29356==    by 0x12BAA5: std::queue<int, std::deque<int, std::allocator<int> > >::~queue() (stl_queue.h:96)
+==29356==    by 0x4B72A75: __run_exit_handlers (exit.c:108)
+==29356==    by 0x4B72BBD: exit (exit.c:138)
+==29356==    by 0x1241A5: handler(int) (Server.cpp:35)
+==29356==    by 0x4B7032F: ??? (in /usr/lib/x86_64-linux-gnu/libc.so.6)
+==29356==    by 0x4C5683A: accept (accept.c:26)
+==29356==    by 0x1259FE: main (Server.cpp:219)
+==29356== 
+==29356== This conflicts with a previous write of size 8 by thread #2
+==29356== Locks held: 1, at address 0x13C280
+==29356==    at 0x1280B4: std::deque<int, std::allocator<int> >::pop_front() (stl_deque.h:1582)
+==29356==    by 0x1270E1: std::queue<int, std::deque<int, std::allocator<int> > >::pop() (stl_queue.h:321)
+==29356==    by 0x125728: follower_thread(Graph*&) (Server.cpp:182)
+==29356==    by 0x12BCB0: void std::__invoke_impl<void, void (*)(Graph*&), std::reference_wrapper<Graph*> >(std::__invoke_other, void (*&&)(Graph*&), std::reference_wrapper<Graph*>&&) (invoke.h:61)
+==29356==    by 0x12BC02: std::__invoke_result<void (*)(Graph*&), std::reference_wrapper<Graph*> >::type std::__invoke<void (*)(Graph*&), std::reference_wrapper<Graph*> >(void (*&&)(Graph*&), std::reference_wrapper<Graph*>&&) (invoke.h:96)
+==29356==    by 0x12BB46: void std::thread::_Invoker<std::tuple<void (*)(Graph*&), std::reference_wrapper<Graph*> > >::_M_invoke<0ul, 1ul>(std::_Index_tuple<0ul, 1ul>) (std_thread.h:292)
+==29356==    by 0x12BAF5: std::thread::_Invoker<std::tuple<void (*)(Graph*&), std::reference_wrapper<Graph*> > >::operator()() (std_thread.h:299)
+==29356==    by 0x12BACF: std::thread::_State_impl<std::thread::_Invoker<std::tuple<void (*)(Graph*&), std::reference_wrapper<Graph*> > > >::_M_run() (std_thread.h:244)
+==29356==  Address 0x13c310 is 16 bytes inside data symbol "client_queue"
+==29356== 
+==29356== ----------------------------------------------------------------
+==29356== 
+==29356== Thread #1: pthread_cond_destroy: destruction of condition variable being waited upon
+==29356==    at 0x4852272: ??? (in /usr/libexec/valgrind/vgpreload_helgrind-amd64-linux.so)
+==29356==    by 0x4B72A75: __run_exit_handlers (exit.c:108)
+==29356==    by 0x4B72BBD: exit (exit.c:138)
+==29356==    by 0x1241A5: handler(int) (Server.cpp:35)
+==29356==    by 0x4B7032F: ??? (in /usr/lib/x86_64-linux-gnu/libc.so.6)
+==29356==    by 0x4C5683A: accept (accept.c:26)
+==29356==    by 0x1259FE: main (Server.cpp:219)
+==29356== 
+==29356== 
+==29356== Use --history-level=approx or =none to gain increased speed, at
+==29356== the cost of reduced accuracy of conflicting-access information
+==29356== For lists of detected and suppressed errors, rerun with: -s
+==29356== ERROR SUMMARY: 3 errors from 3 contexts (suppressed: 8272 from 192)

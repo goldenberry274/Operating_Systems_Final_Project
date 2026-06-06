@@ -1,0 +1,12 @@
+==29302== Callgrind, a call-graph generating cache profiler
+==29302== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==29302== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==29302== Command: ./Client
+==29302== Parent PID: 27636
+==29302== 
+==29302== For interactive control, run 'callgrind_control -h'.
+==29302== 
+==29302== Events    : Ir
+==29302== Collected : 2049638
+==29302== 
+==29302== I   refs:      2,049,638

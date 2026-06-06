@@ -1,0 +1,12 @@
+==27553== Callgrind, a call-graph generating cache profiler
+==27553== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==27553== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==27553== Command: ./Main -n 4 -p 0.5
+==27553== Parent PID: 5700
+==27553== 
+==27553== For interactive control, run 'callgrind_control -h'.
+==27553== 
+==27553== Events    : Ir
+==27553== Collected : 2375011
+==27553== 
+==27553== I   refs:      2,375,011

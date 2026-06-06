@@ -1,0 +1,12 @@
+==28686== Callgrind, a call-graph generating cache profiler
+==28686== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==28686== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==28686== Command: ./Server
+==28686== Parent PID: 5700
+==28686== 
+==28686== For interactive control, run 'callgrind_control -h'.
+==28686== 
+==28686== Events    : Ir
+==28686== Collected : 3470782
+==28686== 
+==28686== I   refs:      3,470,782

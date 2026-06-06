@@ -1,0 +1,21 @@
+==27853== Callgrind, a call-graph generating cache profiler
+==27853== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==27853== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==27853== Command: ./Client
+==27853== Parent PID: 27636
+==27853== 
+==27853== For interactive control, run 'callgrind_control -h'.
+==27853== 
+==27853== Process terminating with default action of signal 2 (SIGINT)
+==27853==    at 0x4C24A61: read (read.c:26)
+==27853==    by 0x4B9B7A4: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:517)
+==27853==    by 0x4B9E5D1: _IO_default_uflow (genops.c:362)
+==27853==    by 0x49851C8: __gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::underflow() (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==27853==    by 0x4933429: std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==27853==    by 0x115CAE: interact_with_server(int) (Client.cpp:59)
+==27853==    by 0x115E8B: main (Client.cpp:83)
+==27853== 
+==27853== Events    : Ir
+==27853== Collected : 1961918
+==27853== 
+==27853== I   refs:      1,961,918

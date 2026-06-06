@@ -1,0 +1,31 @@
+==27797== Memcheck, a memory error detector
+==27797== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==27797== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==27797== Command: ./Client
+==27797== Parent PID: 27636
+==27797== 
+==27797== 
+==27797== Process terminating with default action of signal 2 (SIGINT)
+==27797==    at 0x4C3DA61: read (read.c:26)
+==27797==    by 0x4BB47A4: _IO_file_underflow@@GLIBC_2.2.5 (fileops.c:517)
+==27797==    by 0x4BB75D1: _IO_default_uflow (genops.c:362)
+==27797==    by 0x499E1C8: __gnu_cxx::stdio_sync_filebuf<char, std::char_traits<char> >::underflow() (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==27797==    by 0x494C429: std::basic_istream<char, std::char_traits<char> >& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::basic_istream<char, std::char_traits<char> >&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&, char) (in /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33)
+==27797==    by 0x115CAE: interact_with_server(int) (Client.cpp:59)
+==27797==    by 0x115E8B: main (Client.cpp:83)
+==27797== 
+==27797== HEAP SUMMARY:
+==27797==     in use at exit: 75,776 bytes in 3 blocks
+==27797==   total heap usage: 4 allocs, 1 frees, 75,840 bytes allocated
+==27797== 
+==27797== LEAK SUMMARY:
+==27797==    definitely lost: 0 bytes in 0 blocks
+==27797==    indirectly lost: 0 bytes in 0 blocks
+==27797==      possibly lost: 0 bytes in 0 blocks
+==27797==    still reachable: 75,776 bytes in 3 blocks
+==27797==         suppressed: 0 bytes in 0 blocks
+==27797== Reachable blocks (those to which a pointer was found) are not shown.
+==27797== To see them, rerun with: --leak-check=full --show-leak-kinds=all
+==27797== 
+==27797== For lists of detected and suppressed errors, rerun with: -s
+==27797== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)

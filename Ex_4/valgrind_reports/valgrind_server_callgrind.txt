@@ -1,0 +1,16 @@
+==27841== Callgrind, a call-graph generating cache profiler
+==27841== Copyright (C) 2002-2017, and GNU GPL'd, by Josef Weidendorfer et al.
+==27841== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==27841== Command: ./Server
+==27841== Parent PID: 5700
+==27841== 
+==27841== For interactive control, run 'callgrind_control -h'.
+==27841== 
+==27841== Process terminating with default action of signal 2 (SIGINT)
+==27841==    at 0x4C2FC3E: select (select.c:69)
+==27841==    by 0x117CFB: main (Server.cpp:153)
+==27841== 
+==27841== Events    : Ir
+==27841== Collected : 2016050
+==27841== 
+==27841== I   refs:      2,016,050

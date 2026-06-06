@@ -1,0 +1,25 @@
+==29375== Helgrind, a thread error detector
+==29375== Copyright (C) 2007-2017, and GNU GPL'd, by OpenWorks LLP et al.
+==29375== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==29375== Command: ./Client
+==29375== Parent PID: 27636
+==29375== 
+==29375== 
+==29375== Process terminating with default action of signal 27 (SIGPROF)
+==29375==    at 0x4C478B2: __open_nocancel (open64_nocancel.c:39)
+==29375==    by 0x4C5785F: write_gmon (gmon.c:393)
+==29375==    by 0x4C5820A: _mcleanup (gmon.c:467)
+==29375==    by 0x4B72381: __cxa_finalize (cxa_finalize.c:82)
+==29375==    by 0x10B956: ??? (in /home/eitan/Documents/OperatorSystemsAssingments/Assingment_4_Final_Project/Ex_6/Client)
+==29375==    by 0x40010F1: _dl_call_fini (dl-call_fini.c:43)
+==29375==    by 0x4005577: _dl_fini (dl-fini.c:114)
+==29375==    by 0x4B72A75: __run_exit_handlers (exit.c:108)
+==29375==    by 0x4B72BBD: exit (exit.c:138)
+==29375==    by 0x123A4A: handler(int) (Client.cpp:16)
+==29375==    by 0x4B7032F: ??? (in /usr/lib/x86_64-linux-gnu/libc.so.6)
+==29375==    by 0x4C46A5E: read (read.c:26)
+==29375== 
+==29375== Use --history-level=approx or =none to gain increased speed, at
+==29375== the cost of reduced accuracy of conflicting-access information
+==29375== For lists of detected and suppressed errors, rerun with: -s
+==29375== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
